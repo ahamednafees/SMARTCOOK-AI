@@ -7,6 +7,7 @@ import {
 import { suggestRecipes } from './lib/api';
 import type { Recipe } from './types';
 import RecipeModal from './components/RecipeModal';
+import RAGPanel from './components/RAGPanel';
 
 const SUGGESTED_INGREDIENTS = [
   'chicken', 'eggs', 'garlic', 'tomato', 'onion', 'butter',
@@ -261,6 +262,9 @@ export default function App() {
             )}
           </div>
         )}
+
+        {/* RAG panel */}
+        <RAGPanel />
 
         {/* Empty state before search */}
         {!searched && (
