@@ -33,3 +33,18 @@ export async function suggestRecipes(ingredients: string[]): Promise<Recipe[]> {
 }
 
 export { supabase };
+
+export async function askRAG(question: string) {
+  try {
+    const res = await fetch('http://localhost:5175/api/ask', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ question }),
+    });
+    return await res.json();
+  } catch (e) {
+    // eslint-disable-next-line no-console
+    console.error('askRAG failed', e?.message ?? e);
+    return { error: e?.message ?? String(e) };
+  }
+}
